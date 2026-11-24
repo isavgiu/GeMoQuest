@@ -1,0 +1,62 @@
+# Un solo pacchetto Rust per i servizi e i generatori lato server e la libreria comune (src/lib.rs e
+# src/aoi.rs). I nomi dei programmi sono quelli che usano banco.sh e il Dockerfile.
+[package]
+name = "moq-game"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+publish = false
+# I programmi sono elencati più sotto a mano, perché i loro nomi hanno il trattino.
+autobins = false
+
+[lib]
+name = "moq_game"
+path = "src/lib.rs"
+
+
+# Modello A: server WebSocket con il filtro AoI.
+[[bin]]
+name = "ws-server"
+path = "src/bin/ws_server.rs"
+
+# Modello B: moq-relay con il modulo AoI nello stesso processo.
+[[bin]]
+name = "moq-relay-aoi"
+path = "src/bin/relay_aoi.rs"
+
+# Modello C: moq-relay senza modifiche, con il nome del programma originale.
+[[bin]]
+name = "moq-relay"
+path = "src/bin/relay.rs"
+
+# Generatore dei bot per i tre modelli.
+[[bin]]
+name = "gen"
+path = "src/bin/gen/main.rs"
+
+# Gemme della scheda "Gioco".
+[[bin]]
+name = "game-bots"
+path = "src/bin/game_bots.rs"
+
+[dependencies]
+# MoQ: versioni fissate (=), così la compilazione usa sempre le stesse librerie delle prove.
+moq-relay = "=0.15.8"
+moq-net = "=0.3.7"
+moq-tokio = { version = "=0.19.19", features = ["aws-lc-rs"] }
+tokio = { version = "1.48", features = ["full"] }
+# Lettura dei messaggi di posizione in JSON.
+serde_json = "1"
+# TLS e WebSocket per il modello A.
+tokio-rustls = "0.26"
+tokio-tungstenite = { version = "0.29", features = ["rustls-tls-native-roots"] }
+rustls = { version = "0.23", default-features = false, features = ["aws-lc-rs", "std"] }
+rustls-native-certs = "0.8"
+futures-util = "0.3"
+anyhow = "1"
+url = "2"
+
+# Al posto di moq-net 0.3.7 da crates.io si usa la copia in vendor/moq-net, con una
+# correzione per i datagrammi.
+[patch.crates-io]
+moq-net = { path = "vendor/moq-net" }

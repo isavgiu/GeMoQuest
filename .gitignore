@@ -1,0 +1,24 @@
+# Dipendenze e compilazioni locali.
+client/node_modules/
+client/dist/
+client/.npm-cache/
+server/target/
+*.local
+
+# Risultati riproducibili: si versionano soltanto le directory vuote.
+/results/*
+!/results/.gitkeep
+/plot/*
+!/plot/.gitkeep
+
+# Cache e file temporanei.
+__pycache__/
+*.py[cod]
+*.log
+logs/
+
+# File locali degli editor e del sistema operativo.
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

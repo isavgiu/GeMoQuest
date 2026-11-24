@@ -1,0 +1,95 @@
+<!doctype html>
+<!-- Pagina dell'interfaccia web. React disegna tutto dentro <div id="root"> (vedi src/main.tsx);
+     qui c'è anche lo stile: tema scuro, colonna centrale larga al massimo 860 px. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MoQ Game — prototipo</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: #12141c;
+        color: #e8e8f0;
+      }
+
+      /* Il contenitore in cui React disegna l'applicazione, centrato orizzontalmente. */
+      #root {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+      }
+
+      /* Colonna con schede, contenuto della scheda e riga in fondo. */
+      .page {
+        width: 100%;
+        max-width: 860px;
+        padding: 48px 24px 64px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .page__header {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      /* Le quattro schede: Gioco, A, B, C. */
+      .page__tabs {
+        display: flex;
+        gap: 8px;
+        margin-top: 4px;
+      }
+
+      .tab {
+        padding: 6px 14px;
+        border-radius: 6px;
+        border: 1px solid #3a4160;
+        background: transparent;
+        color: #b7bcd6;
+        font-size: 13px;
+        cursor: pointer;
+      }
+
+      /* Scheda aperta. */
+      .tab--active {
+        background: #262c40;
+        color: #e8e8f0;
+        border-color: #4a5280;
+      }
+
+      /* Riga in fondo con il relay o il server in uso. */
+      .page__footer {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 24px;
+        font-size: 13px;
+        color: #8f97b3;
+      }
+
+      .status {
+        font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      }
+
+      .status--connected {
+        color: #7bd88f;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

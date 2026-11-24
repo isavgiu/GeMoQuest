@@ -1,0 +1,9 @@
+# Il contesto di build è server/; Docker riceve soltanto i binari compilati.
+*
+!target/
+!target/release/
+!target/release/ws-server
+!target/release/gen
+!target/release/moq-relay-aoi
+!target/release/moq-relay
+!target/release/game-bots

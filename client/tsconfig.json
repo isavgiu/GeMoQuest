@@ -1,0 +1,22 @@
+// Controllo dei tipi del codice dell'interfaccia (cartella src). TypeScript qui non produce file
+// (noEmit): il codice lo compila Vite. Le opzioni no* fanno fallire il controllo su variabili o
+// parametri inutilizzati, così il codice morto non resta nel progetto.
+{
+  "compilerOptions": {
+    "target": "es2023",
+    "lib": ["ES2023", "DOM"],
+    "module": "esnext",
+    "types": ["vite/client"],
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true
+  },
+  "include": ["src"]
+}

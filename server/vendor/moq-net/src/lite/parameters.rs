@@ -1,0 +1,77 @@
+use std::collections::HashMap;
+
+use crate::coding::*;
+
+use super::Version;
+
+const MAX_PARAMS: u64 = 64;
+
+#[derive(Default, Debug, Clone)]
+pub struct Parameters(HashMap<u64, Vec<u8>>);
+
+impl Parameters {
+	pub fn set_bytes(&mut self, id: u64, value: Vec<u8>) {
+		self.0.insert(id, value);
+	}
+
+	pub fn get_bytes(&self, id: u64) -> Option<&[u8]> {
+		self.0.get(&id).map(Vec::as_slice)
+	}
+
+	pub fn set_varint(&mut self, id: u64, value: u64) {
+		let mut buf = Vec::new();
+		value.encode(&mut buf, Version::Lite05).expect("varint encode into Vec");
+		self.0.insert(id, buf);
+	}
+
+	pub fn get_varint(&self, id: u64) -> Result<Option<u64>, DecodeError> {
+		let Some(mut bytes) = self.0.get(&id).map(Vec::as_slice) else {
+			return Ok(None);
+		};
+		let value = u64::decode(&mut bytes, Version::Lite05)?;
+		if !bytes.is_empty() {
+			return Err(DecodeError::Long);
+		}
+		Ok(Some(value))
+	}
+}
+
+impl Decode<Version> for Parameters {
+	fn decode<R: bytes::Buf>(mut r: &mut R, version: Version) -> Result<Self, DecodeError> {
+		let mut map = HashMap::new();
+
+		let count = u64::decode(r, version)?;
+		if count > MAX_PARAMS {
+			return Err(DecodeError::TooMany);
+		}
+
+		for _ in 0..count {
+			let kind = u64::decode(r, version)?;
+			if map.contains_key(&kind) {
+				return Err(DecodeError::Duplicate);
+			}
+
+			let data = Vec::<u8>::decode(&mut r, version)?;
+			map.insert(kind, data);
+		}
+
+		Ok(Parameters(map))
+	}
+}
+
+impl Encode<Version> for Parameters {
+	fn encode<W: bytes::BufMut>(&self, w: &mut W, version: Version) -> Result<(), EncodeError> {
+		if self.0.len() as u64 > MAX_PARAMS {
+			return Err(EncodeError::TooMany);
+		}
+
+		self.0.len().encode(w, version)?;
+
+		for (kind, value) in self.0.iter() {
+			kind.encode(w, version)?;
+			value.encode(w, version)?;
+		}
+
+		Ok(())
+	}
+}
